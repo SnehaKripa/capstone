@@ -1,10 +1,8 @@
-# backend/app.py
-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app)
+CORS(app)  # Allow cross-origin requests (for dev)
 
 @app.route('/')
 def home():
@@ -12,7 +10,7 @@ def home():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    # Dummy prediction for now
+    # Dummy data - replace with real logic
     return jsonify({
         "temperature": 78,
         "humidity": 62,
@@ -20,4 +18,5 @@ def predict():
     })
 
 if __name__ == '__main__':
+    # Debug mode & run on port 5000
     app.run(debug=True, host='0.0.0.0', port=5000)
